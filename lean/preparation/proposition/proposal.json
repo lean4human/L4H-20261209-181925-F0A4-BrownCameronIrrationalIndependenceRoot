@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph ranges over all finite simple graphs.",
+      "id": "finite-simple-graph",
+      "lean_fragment": "∃ (n : ℕ) (G : SimpleGraph (Fin n)) (b : ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, its independence polynomial is $I(G,x)=\\sum_{S\\subseteq V(G),\\ S\\text{ independent}} x^{|S|}$, with the empty set contributing $1$.",
+      "id": "independent-subset-polynomial",
+      "lean_fragment": "∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun S => G.IsIndepSet (S : Set (Fin n))),\n    (Polynomial.X : Polynomial ℤ) ^ S.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $i$ is the imaginary unit and $b\\in\\mathbb{R}\\setminus\\mathbb{Q}$.",
+      "id": "irrational-real-parameter",
+      "lean_fragment": "(b : ℝ),\n    Irrational b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a finite simple graph $G$ and an irrational real number $b$ such that $I(G,bi)=0$?",
+      "id": "complex-root-existence",
+      "lean_fragment": "Polynomial.eval₂ (Int.castRingHom ℂ) (Complex.I * (b : ℂ))\n        (brownCameronIndependencePolynomial G) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-83f9d1c12fb17a07b042a1d6c15fc7285d4fec5a",
+  "reading": {
+    "en": {
+      "contribution": "The formal target represents every finite simple graph up to vertex relabeling and encodes its integer independence polynomial by summing one monomial per independent vertex set. Its proposition asks for an irrational real parameter giving a zero after evaluation in the complex numbers.",
+      "credit": "Jason I. Brown and Ben Cameron posed Question 2 in arXiv:2001.08881v2. The affirmative existential answer is credited to the separately cited fixed TrureTuring Lean declaration IrrationalIndependenceRoot.result.",
+      "motivation": "The source classifies rational imaginary parts in Proposition 2.9. Question 2 asks whether the imaginary axis also contains an independence root with irrational imaginary part. Density near the axis alone does not give a root on it.",
+      "statement": "For a finite simple graph $G$, its independence polynomial is $I(G,x)=\\sum_{S\\subseteq V(G),\\ S\\text{ independent}} x^{|S|}$, with the empty set contributing $1$. Does there exist a finite simple graph $G$ and an irrational real number $b$ such that $I(G,bi)=0$?",
+      "title": "Brown–Cameron Question 2 on irrational purely imaginary independence roots"
+    },
+    "zh": {
+      "contribution": "形式化用标准有限顶点集上的简单图覆盖所有有限简单图。每个独立顶点子集贡献一个整系数单项式，目标要求存在一个无理实数参数，使多项式在相应复数处取零。",
+      "credit": "Jason I. Brown 与 Ben Cameron 在 arXiv:2001.08881v2 提出问题 2。完整存在性命题的肯定解答归于另行引用的固定 TrureTuring Lean 声明 IrrationalIndependenceRoot.result。",
+      "motivation": "原论文命题 2.9 分类了有理虚部。问题 2 追问虚轴上是否也有虚部为无理数的独立根。独立根可以任意靠近虚轴，仍需确认虚轴上能否取到所求的根。",
+      "statement": "对有限简单图 $G$，其独立多项式为 $I(G,x)=\\sum_{S\\subseteq V(G),\\ S\\text{ 为独立集}} x^{|S|}$，其中空集贡献 $1$。是否存在有限简单图 $G$ 和无理实数 $b$，使得 $I(G,bi)=0$？",
+      "title": "Brown–Cameron 问题 2：独立多项式是否有虚部为无理数的纯虚根"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181925-F0A4-BrownCameronIrrationalIndependenceRoot",
+  "review_scope": {
+    "boundary_cases": "Fin 0 is permitted and has polynomial 1, so it cannot witness a zero. Every graph contributes the empty set once. Irrationality excludes zero without restricting the sign of b.",
+    "correspondence": {
+      "conclusion": "After the canonical embedding of the integer coefficients into the complex numbers, evaluation at the imaginary unit times the complex image of b equals zero.",
+      "correspondence": "A bijection from the vertex set of a finite graph to Fin n preserves adjacency and independent-set cardinalities. Commutativity in the complex field identifies the paper’s bi with Lean’s i times b.",
+      "definitions": "Section 1 groups terms by independent-set cardinality. The frozen manuscript and Lean sum one monomial per independent vertex subset, yielding the same coefficients and counting the empty subset once.",
+      "hypotheses": "The graph is finite and simple and the parameter b is irrational real. There is no constraint on connectivity, order, independence number, sign, or modulus.",
+      "reviewer": "site-review-C1kAnHmPyBlgoLcJk0yaG54tAc_5TDiIbdwzeEEvP8Y",
+      "scope": "The target is the affirmative proposition of the existence question. Section 3 Question 1 and the final paragraph’s pointwise realization issue have distinct goals and are outside this proposition.",
+      "source_statement": "Question 2 in section 3 asks whether some graph has an independence root at bi for an irrational b. The introduction fixes the graphs to be finite and simple."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines the polynomial directly from independent subsets. The fixed TrureTuring import belongs to the separate solution citation.",
+    "domains": "Lean quantifies over all natural n, all simple graphs on Fin n, and all real b, with the predicate Irrational b and a complex evaluation of an integer coefficient polynomial.",
+    "nonvacuity": "The equality must be witnessed by a genuine finite graph and an irrational real number. The cited upstream declaration provides such witnesses at order 128 and b equal to the reciprocal of the square root of two.",
+    "preparer": "site-publication-83f9d1c12fb17a07b042a1d6c15fc7285d4fec5a",
+    "reviewer": "site-review-C1kAnHmPyBlgoLcJk0yaG54tAc_5TDiIbdwzeEEvP8Y",
+    "source_sha256": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c",
+    "target_digest": "240e9ea02eb5921bb4f189be1a646017084fa2ba4a726773111caafef3755882"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jason I. Brown",
+      "Ben Cameron"
+    ],
+    "locator": "§3, Question 2, printed page 11 (PDF page 11). The definition of the independence polynomial is in §1, printed and PDF page 2.",
+    "path": "README.md",
+    "prior_credit": "Jason I. Brown and Ben Cameron posed Question 2 in the fixed arXiv version. TrureTuring’s cited Lean theorem gives an affirmative answer to the full existential question.",
+    "revision": "83f9d1c12fb17a07b042a1d6c15fc7285d4fec5a",
+    "sha256": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c"
+  },
+  "source_digest": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c",
+  "sources": {
+    "README.md": {
+      "sha256": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Sum one monomial for each independent vertex subset, including the empty subset. -/\nnoncomputable def brownCameronIndependencePolynomial {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : Polynomial ℤ :=\n  ∑ S ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun S => G.IsIndepSet (S : Set (Fin n))),\n    (Polynomial.X : Polynomial ℤ) ^ S.card\n\n/-- Brown and Cameron, arXiv:2001.08881v2, Question 2. -/\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∃ (n : ℕ) (G : SimpleGraph (Fin n)) (b : ℝ),\n    Irrational b ∧\n      Polynomial.eval₂ (Int.castRingHom ℂ) (Complex.I * (b : ℂ))\n        (brownCameronIndependencePolynomial G) = 0\n",
+    "state": "preparing",
+    "target_digest": "240e9ea02eb5921bb4f189be1a646017084fa2ba4a726773111caafef3755882"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex set is covered by Fin 0. Its polynomial is 1, so this boundary case contributes no witness.",
+      "clause": "finite-simple-graph",
+      "conclusion": "Any satisfying instance of the existential binds an actual finite simple graph whose independence polynomial vanishes at the jointly chosen value.",
+      "definitions": "The type SimpleGraph encodes symmetric loopless adjacency. A finite vertex set can be relabeled by Fin n, preserving the independent subsets and their sizes.",
+      "dependencies": "The graph type is imported from Mathlib. The existence clause needs no additional graph construction or representation hypothesis.",
+      "hypotheses": "The introductory definition restricts graphs to be finite and simple. The target imposes no regularity, order bound, connectivity, or prescribed independence number.",
+      "nonvacuity": "For each positive n there are simple graphs on Fin n, and choosing n existentially leaves every finite order available for a witness.",
+      "quantifiers": "The source asks for the existence of a graph. Lean existentially binds its finite order n and a simple graph on Fin n, followed by the real number b.",
+      "scope_and_credit": "The graph quantifier is the one in Brown and Cameron’s Question 2, read with the finite-simple convention on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset passes the independent-set filter and contributes one. No subset has cardinality above the independence number, so coefficients above it vanish.",
+      "clause": "independent-subset-polynomial",
+      "conclusion": "Grouping the Lean monomials of equal degree produces precisely the cardinality generating polynomial I(G,x) defined on page 2.",
+      "definitions": "The filtered powerset enumerates exactly the independent subsets of all vertices. A subset S contributes the monomial X to the power S.card, giving the paper’s s_k as the coefficient.",
+      "dependencies": "Mathlib’s finite powerset, SimpleGraph.IsIndepSet, Finset cardinality and integer polynomials give the explicit finite sum in the target.",
+      "hypotheses": "The graph is finite and simple. Classical decidability of adjacency serves to form the finite filter and does not add a mathematical assumption.",
+      "nonvacuity": "The sum has a constant contribution of one for every graph, including Fin 0. The formula cannot reduce to an empty sum or an identically zero polynomial.",
+      "quantifiers": "The paper counts independent vertex sets at each cardinality k. The Lean sum ranges once over every independent subset for the given finite graph.",
+      "scope_and_credit": "The definition is Brown and Cameron’s cardinality generating polynomial in section 1. The subset sum is an equivalent formal presentation of that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The number zero and all other rational numbers are excluded by irrationality alone. Negative irrational numbers remain in the domain.",
+      "clause": "irrational-real-parameter",
+      "conclusion": "Any witness to the conjunction has an imaginary part b that is irrational. Multiplication of its complex embedding by i gives real part zero.",
+      "definitions": "Irrational b asserts that b is a real number outside the canonical image of the rational numbers, exactly the manuscript’s set difference.",
+      "dependencies": "The predicate Irrational is Mathlib’s real irrationality predicate. The real-to-complex coercion is explicit at evaluation.",
+      "hypotheses": "The hypothesis on b is precisely irrationality over the reals. Both signs are eligible and Proposition 2.9 supplies context without adding a target condition.",
+      "nonvacuity": "The irrationality condition admits actual real numbers, including the reciprocal of the square root of two in the fixed solution.",
+      "quantifiers": "The real b is existentially chosen jointly with the graph and bears the predicate Irrational b in the same conjunction as the zero evaluation.",
+      "scope_and_credit": "Brown and Cameron ask for some irrational imaginary part in Question 2. Their adjacent pointwise discussion concerns other candidate values separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since the empty subset contributes one, evaluation at zero would give one. Irrationality also excludes zero as an imaginary part.",
+      "clause": "complex-root-existence",
+      "conclusion": "The affirmative answer to Question 2 is exactly the existence of a joint witness for Irrational b and the stated complex evaluation equality.",
+      "definitions": "A root of I(G,x) is exactly a value whose evaluation is zero. Integer coefficients enter the complex field via Int.castRingHom, and Complex.I represents i.",
+      "dependencies": "Mathlib’s Polynomial.eval₂ evaluates the polynomial using the integer-to-complex ring homomorphism. Commutativity yields bi = ib in that field.",
+      "hypotheses": "Evaluation uses the integer independence polynomial of the same finite simple graph at the complex image of the same irrational real b times i.",
+      "nonvacuity": "The root equality concerns the polynomial determined by the graph, so an arbitrary polynomial with a prescribed factor cannot supply a witness.",
+      "quantifiers": "The zero equality is in the body of the same existential as n, G and b, so a single graph is paired with a single irrational root witness.",
+      "scope_and_credit": "Brown and Cameron posed the existence question at this location. The fixed TrureTuring result supplies the affirmative answer and makes no minimality claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "954797f8e8223366abd2ee66e3f23d86e596c323296105034b009afe9b926217",
+  "repository": "lean4human/L4H-20261209-181925-F0A4-BrownCameronIrrationalIndependenceRoot",
+  "reviewer_operation": "site-review-C1kAnHmPyBlgoLcJk0yaG54tAc_5TDiIbdwzeEEvP8Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1, page 2, fixes finite simple graphs and defines independent-set counts including cardinality zero. Section 3, page 11, asks only whether some such graph has a root at bi with b irrational. The four anchors account for the finite graph domain, the full generating polynomial, the real irrational parameter and the complex zero equality. The frozen statement leaves order, connectivity, independence number and modulus unrestricted. The minimum-order question and the discussion of realizing individual irrational values address distinct obligations.",
+  "source_digest": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c",
+  "target_id": "proposition"
+}
