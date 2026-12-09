@@ -1,3 +1,19 @@
+# Brown–Cameron Question 2 on irrational purely imaginary independence roots
+
+## Original statement
+
+For a finite simple graph $G$, its independence polynomial is $I(G,x)=\sum_{S\subseteq V(G),\ S\text{ independent}} x^{|S|}$, with the empty set contributing $1$. Does there exist a finite simple graph $G$ and an irrational real number $b$ such that $I(G,bi)=0$?
+
+## Source or original work
+
+Jason I. Brown and Ben Cameron, A note on purely imaginary independence roots, arXiv:2001.08881v2 (2020). DOI 10.1016/j.disc.2020.112113. §3, Question 2, printed page 11 (PDF page 11). The definition of the independence polynomial is in §1, printed and PDF page 2.
+
+## Definitions and assumptions
+
+The graph ranges over all finite simple graphs. An independent set contains no adjacent vertices. The polynomial is evaluated over $\mathbb{C}$ at $bi$, where $i$ is the imaginary unit and $b\in\mathbb{R}\setminus\mathbb{Q}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
