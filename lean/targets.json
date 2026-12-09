@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181925-F0A4-BrownCameronIrrationalIndependenceRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple graph $G$, its independence polynomial is $I(G,x)=\\sum_{S\\subseteq V(G),\\ S\\text{ independent}} x^{|S|}$, with the empty set contributing $1$. Does there exist a finite simple graph $G$ and an irrational real number $b$ such that $I(G,bi)=0$?",
+          "title": "Brown–Cameron Question 2 on irrational purely imaginary independence roots",
+          "value": "An affirmative answer extends the known purely imaginary independence roots beyond the rational imaginary parts classified in Proposition 2.9."
+        },
+        "zh": {
+          "statement": "对有限简单图 $G$，其独立多项式为 $I(G,x)=\\sum_{S\\subseteq V(G),\\ S\\text{ 为独立集}} x^{|S|}$，其中空集贡献 $1$。是否存在有限简单图 $G$ 和无理实数 $b$，使得 $I(G,bi)=0$？",
+          "title": "Brown–Cameron 问题 2：独立多项式是否有虚部为无理数的纯虚根",
+          "value": "命题若成立，就能在命题 2.9 已分类的有理虚部之外，给出一个虚部为无理数的纯虚独立根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jason I. Brown",
+          "Ben Cameron"
+        ],
+        "locator": "§3, Question 2, printed page 11 (PDF page 11). The definition of the independence polynomial is in §1, printed and PDF page 2.",
+        "path": "README.md",
+        "prior_credit": "Jason I. Brown and Ben Cameron posed Question 2 in the fixed arXiv version. TrureTuring’s cited Lean theorem gives an affirmative answer to the full existential question.",
+        "revision": "83f9d1c12fb17a07b042a1d6c15fc7285d4fec5a",
+        "sha256": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c"
+      },
+      "state": "preparing",
+      "target_digest": "240e9ea02eb5921bb4f189be1a646017084fa2ba4a726773111caafef3755882"
+    }
+  }
 }
