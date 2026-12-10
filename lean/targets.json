@@ -32,11 +32,11 @@
         "locator": "§3, Question 2, printed page 11 (PDF page 11). The definition of the independence polynomial is in §1, printed and PDF page 2.",
         "path": "README.md",
         "prior_credit": "Jason I. Brown and Ben Cameron posed Question 2 in the fixed arXiv version. TrureTuring’s cited Lean theorem gives an affirmative answer to the full existential question.",
-        "revision": "83f9d1c12fb17a07b042a1d6c15fc7285d4fec5a",
-        "sha256": "dcd8d44ab88745ec8ff417ffcd9f6997c6ae5bbeebad4b53d74250a180544e7c"
+        "revision": "33e933e6440cf12b42f66fb281b1c2aa34d6291c",
+        "sha256": "ac0c1a7ce1eaa2d9007b0cd90b9b19080d45c8296460ccd172da7981575c0d98"
       },
       "state": "preparing",
-      "target_digest": "240e9ea02eb5921bb4f189be1a646017084fa2ba4a726773111caafef3755882"
+      "target_digest": "8bf04830d894f565faa3597e7cc3dc0955a51290e4daecd3135b8a77ffe619be"
     }
   }
 }
