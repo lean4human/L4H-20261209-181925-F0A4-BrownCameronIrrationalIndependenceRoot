@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 represents the empty graph, whose only independent subset is empty. Its polynomial is one, so it cannot witness the root.",
+      "clause": "finite-simple-graph",
+      "conclusion": "The graph in the existential must provide the independence polynomial evaluated to zero at the required irrational imaginary point.",
+      "definitions": "SimpleGraph imposes symmetric, irreflexive adjacency. The powerset enumerates all vertex subsets and IsIndepSet enforces pairwise nonadjacency.",
+      "dependencies": "The definition uses Mathlib SimpleGraph, Finset.powerset and classical decidability of the independent-set filter. These are computational or logical representations of the source domain.",
+      "hypotheses": "The adjacency decidability argument is supplied classically for arbitrary finite simple graphs. No connectedness, order bound, or independence number is required.",
+      "nonvacuity": "Relabeling preserves adjacency and is a bijection of independent subsets preserving cardinality. Thus graph witnesses in the original domain are preserved.",
+      "quantifiers": "The outer proposition existentially selects n : ℕ and G : SimpleGraph (Fin n). Every finite simple graph admits such a vertex labeling.",
+      "scope_and_credit": "Brown and Cameron specify finite simple graphs in Section 1, page 2. Question 2 adds no connectivity, order, or independence-number restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes exactly one monomial X^0. Cardinalities above the independence number occur zero times, agreeing with the source upper summation limit.",
+      "clause": "independence-polynomial",
+      "conclusion": "The helper returns the ordinary independence polynomial in Polynomial ℤ. The root obligation evaluates precisely this polynomial.",
+      "definitions": "Grouping the sum of X raised to S.card by cardinality k gives the source coefficient s_k, the number of independent k-sets, including s_0 = 1.",
+      "dependencies": "Mathlib Finset.powerset, filter, Finset.card, Polynomial.X, exponentiation and finite sums implement the explicit counting definition. Classical supplies DecidablePred.",
+      "hypotheses": "Adjacency is the graph adjacency and the filter tests G.IsIndepSet. Coefficients are integers, so no numerical approximation enters the definition.",
+      "nonvacuity": "Every finite graph has a unique empty independent subset, so the polynomial has constant coefficient one. It cannot vanish identically.",
+      "quantifiers": "For each graph on Fin n the powerset ranges over every subset of its finite vertex set, and the filter ranges over exactly its independent subsets.",
+      "scope_and_credit": "The source definition appears in Section 1, page 2. The manuscript rewrites its coefficient-count sum as the equivalent subset-indexed sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is rational and therefore excluded. Positive and negative irrational values are both allowed. The empty graph cannot supply a witness because its polynomial is one.",
+      "clause": "existential-irrational-root",
+      "conclusion": "The conjunction requires Irrational b and exact equality of the evaluated independence polynomial with zero. This is the affirmative existential proposition.",
+      "definitions": "Irrational b means b lies in ℝ outside the rational numbers. Complex.I times the real-to-complex coercion of b represents the source point bi.",
+      "dependencies": "The target itself imports Mathlib and uses its real irrationality predicate and complex polynomial evaluation. The TrureTuring theorem is a separately cited solution.",
+      "hypotheses": "The graph is finite and simple, and the chosen b is irrational. The source does not require a particular magnitude or prescribed b.",
+      "nonvacuity": "A concrete witness is required for all three existential binders and the conjunction. The archived upstream result supplies n = 128 and b = (Real.sqrt 2)⁻¹.",
+      "quantifiers": "There exist a natural vertex count n, a graph G on Fin n, and a real b. The source asks whether any such graph and irrational imaginary part exist.",
+      "scope_and_credit": "Question 2 is posed by Brown and Cameron, arXiv:2001.08881v2, Section 3, page 11. Question 1 on the smallest graph order is an independent optimization problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At b = 0 the constant coefficient is one and Irrational b is false. The source pairs conjugate nonreal roots, and existence at either sign answers Question 2.",
+      "clause": "complex-evaluation",
+      "conclusion": "The equation is exact equality to zero in ℂ, precisely the definition of a polynomial root at bi in the paper.",
+      "definitions": "Polynomial.eval₂ with Int.castRingHom ℂ embeds each integer coefficient into ℂ, then substitutes Complex.I multiplied by b. Commutativity gives bi.",
+      "dependencies": "Mathlib supplies Int.castRingHom, Complex.I, the coercion ℝ to ℂ and Polynomial.eval₂. No upstream result is used as a hypothesis of the target.",
+      "hypotheses": "Irrational b is imposed simultaneously with the zero evaluation. The real-to-complex coercion gives a point with real part zero and imaginary part b.",
+      "nonvacuity": "The integer-to-complex coefficient map and exact evaluation preserve the original graph polynomial. Constant term one prevents arbitrary zero-polynomial witnesses.",
+      "quantifiers": "The chosen real b is coerced into ℂ inside the existential proposition for the same graph G. The equality is evaluated at that single chosen point.",
+      "scope_and_credit": "The paper defines purely imaginary numbers in Section 1, page 2, and asks Question 2 on page 11. Proposition 2.9 supplies partial exclusions, while the existential question was open in that version.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb2e579223fc422b225d9f35a975c040c1ae895e8f43d1d05e7fa4bad4f76a4b",
+  "repository": "lean4human/L4H-20261209-181925-F0A4-BrownCameronIrrationalIndependenceRoot",
+  "reviewer_operation": "site-review-eARLxi0AyBWKci9wjevtestn7dI-AfW6r_aytmJ0rhk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full paper was checked at its fixed arXiv v2 version. Section 1, page 2 defines the polynomial by cardinality counts and specifies finite simple graphs and purely imaginary numbers. Section 3, page 11 asks Question 2 as an existential question about an irrational real b. The four anchored clauses exhaust its graph domain, independent-set polynomial, existential quantifiers, irrationality and complex zero condition. The source explicitly treats the minimum-order question separately on pages 10–11. Proposition 2.9 gives only rational classification and partial exclusions. The frozen target preserves the full existential question and source credit, and the separately cited fixed upstream declaration supplies its affirmative witness.",
+  "source_digest": "ac0c1a7ce1eaa2d9007b0cd90b9b19080d45c8296460ccd172da7981575c0d98",
+  "target_id": "proposition"
+}

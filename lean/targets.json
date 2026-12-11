@@ -24,6 +24,30 @@
           "value": "命题若成立，就能在命题 2.9 已分类的有理虚部之外，给出一个虚部为无理数的纯虚独立根。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph gives polynomial one and cannot witness a zero. Irrationality excludes b = 0, and both signs of irrational b are allowed. The empty independent subset contributes exactly once.",
+        "correspondence": {
+          "conclusion": "The existential assertion requires precisely that the corresponding integer-coefficient independence polynomial vanish at Complex.I * (b : ℂ).",
+          "correspondence": "Bijections of finite vertex carriers preserve independent subsets and their sizes. Grouping the helper sum by cardinality recovers the paper polynomial, and the coefficient embedding preserves the complex evaluation.",
+          "definitions": "Section 1, page 2 defines the independence polynomial by counts of independent sets of each cardinality. The frozen helper sums X^|S| over the identical independent subsets.",
+          "hypotheses": "The source considers finite simple graphs and an irrational real imaginary part. Fin n permits every finite vertex carrier up to relabeling, and Irrational b encodes the real-number condition.",
+          "reviewer": "site-review-eARLxi0AyBWKci9wjevtestn7dI-AfW6r_aytmJ0rhk",
+          "scope": "The full affirmative existential Question 2 is registered. The minimum-order optimization of Question 1 on pages 10–11 and a classification of irrational imaginary parts are distinct scopes.",
+          "source_statement": "Section 3, Question 2, page 11 of arXiv:2001.08881v2 asks for graphs with purely imaginary independence roots at bi where b is irrational."
+        },
+        "dependencies": "The frozen source imports Mathlib. The change types the powerset filter argument as Finset (Fin n) and supplies classical decidability. Source admission and the citation proof bridge require the server and repository CI.",
+        "domains": "n ranges over natural numbers, G over simple graphs on Fin n, b over real numbers, the polynomial over ℤ, and evaluation over ℂ. Classical instances impose no mathematical restrictions.",
+        "evidence": {
+          "audit_sha256": "f7f7a1dddf561f153e1a0b87cc6fc3527c65481cc4fda30e1919ff04e571a1b7",
+          "owner_pull_request": 2,
+          "proposal_sha256": "fb2e579223fc422b225d9f35a975c040c1ae895e8f43d1d05e7fa4bad4f76a4b"
+        },
+        "nonvacuity": "A solution must exhibit an actual finite simple graph and an irrational real number satisfying the same exact zero equation. The fixed upstream theorem supplies those witnesses for the identical mathematical proposition.",
+        "preparer": "site-publication-33e933e6440cf12b42f66fb281b1c2aa34d6291c",
+        "reviewer": "site-review-eARLxi0AyBWKci9wjevtestn7dI-AfW6r_aytmJ0rhk",
+        "source_sha256": "ac0c1a7ce1eaa2d9007b0cd90b9b19080d45c8296460ccd172da7981575c0d98",
+        "target_digest": "8bf04830d894f565faa3597e7cc3dc0955a51290e4daecd3135b8a77ffe619be"
+      },
       "source": {
         "authors": [
           "Jason I. Brown",
@@ -35,7 +59,7 @@
         "revision": "33e933e6440cf12b42f66fb281b1c2aa34d6291c",
         "sha256": "ac0c1a7ce1eaa2d9007b0cd90b9b19080d45c8296460ccd172da7981575c0d98"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8bf04830d894f565faa3597e7cc3dc0955a51290e4daecd3135b8a77ffe619be"
     }
   }
